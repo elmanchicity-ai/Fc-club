@@ -1,0 +1,118 @@
+backend:
+  name: git-gateway
+  branch: main
+
+i18n:
+  structure: multiple_files
+  locales: [ar, fr, en]
+  default_locale: ar
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+site_url: https://your-site.netlify.app
+
+collections:
+  - name: "settings"
+    label: "⚙️ الإعدادات العامة"
+    i18n: true
+    files:
+      - name: "site-settings"
+        label: "معلومات الموقع"
+        file: "data/settings.yml"
+        fields:
+          - { name: "clubName", label: "اسم النادي", widget: "string", i18n: true }
+          - { name: "logo", label: "شعار النادي", widget: "image", required: false }
+          - { name: "city", label: "المدينة", widget: "string", i18n: true }
+          - { name: "founded", label: "سنة التأسيس", widget: "number" }
+          - { name: "primaryColor", label: "اللون الأساسي", widget: "color", default: "#7B2035" }
+          - { name: "secondaryColor", label: "اللون الثانوي", widget: "color", default: "#1A1A1A" }
+          - { name: "accentColor", label: "اللون المميز", widget: "color", default: "#C9A961" }
+          - { name: "phone", label: "الهاتف", widget: "string" }
+          - { name: "email", label: "البريد الإلكتروني", widget: "string" }
+          - { name: "whatsapp", label: "رقم واتساب", widget: "string" }
+          - { name: "facebook", label: "فيسبوك", widget: "string", required: false }
+          - { name: "instagram", label: "انستغرام", widget: "string", required: false }
+          - { name: "twitter", label: "تويتر/X", widget: "string", required: false }
+          - { name: "youtube", label: "يوتيوب", widget: "string", required: false }
+          - { name: "mapUrl", label: "رابط خريطة Google Maps", widget: "string", required: false }
+
+  - name: "players"
+    label: "👥 الفريق واللاعبين"
+    i18n: true
+    folder: "data/players"
+    create: true
+    fields:
+      - { name: "name", label: "اسم اللاعب", widget: "string", i18n: true }
+      - { name: "number", label: "رقم القميص", widget: "number" }
+      - { name: "position", label: "المركز", widget: "select", options: ["حارس مرمى", "مدافع", "وسط", "مهاجم"], i18n: true }
+      - { name: "age", label: "العمر", widget: "number" }
+      - { name: "photo", label: "صورة اللاعب", widget: "image" }
+      - { name: "bio", label: "نبذة", widget: "text", required: false, i18n: true }
+      - { name: "featured", label: "لاعب مميز", widget: "boolean", default: false }
+
+  - name: "news"
+    label: "📰 الأخبار"
+    i18n: true
+    folder: "data/news"
+    create: true
+    fields:
+      - { name: "title", label: "العنوان", widget: "string", i18n: true }
+      - { name: "date", label: "التاريخ", widget: "datetime" }
+      - { name: "image", label: "صورة", widget: "image" }
+      - { name: "body", label: "المحتوى", widget: "markdown", i18n: true }
+
+  - name: "matches"
+    label: "⚽ المباريات"
+    i18n: true
+    folder: "data/matches"
+    create: true
+    fields:
+      - { name: "opponent", label: "الفريق الخصم", widget: "string", i18n: true }
+      - { name: "date", label: "التاريخ", widget: "datetime" }
+      - { name: "location", label: "الملعب", widget: "string", i18n: true }
+      - { name: "type", label: "النوع", widget: "select", options: ["ودية", "دوري", "كأس"], i18n: true }
+      - { name: "status", label: "الحالة", widget: "select", options: ["قادمة", "منتهية"] }
+      - { name: "ourScore", label: "نتيجتنا", widget: "number", required: false }
+      - { name: "opponentScore", label: "نتيجة الخصم", widget: "number", required: false }
+
+  - name: "products"
+    label: "🛒 منتجات المتجر"
+    i18n: true
+    folder: "data/products"
+    create: true
+    fields:
+      - { name: "name", label: "اسم المنتج", widget: "string", i18n: true }
+      - { name: "price", label: "السعر (دج)", widget: "number" }
+      - { name: "image", label: "صورة", widget: "image" }
+      - { name: "category", label: "التصنيف", widget: "select", options: ["أقمصة", "كرات", "إكسسوارات", "أطقم تدريب"], i18n: true }
+      - { name: "description", label: "الوصف", widget: "text", i18n: true }
+
+  - name: "shipping-companies"
+    label: "🚚 شركات التوصيل"
+    folder: "data/shipping"
+    create: true
+    fields:
+      - { name: "name", label: "اسم الشركة", widget: "string" }
+      - { name: "logo", label: "شعار", widget: "image", required: false }
+      - { name: "basePrice", label: "السعر الأساسي (دج)", widget: "number" }
+
+  - name: "reviews"
+    label: "⭐ التقييمات"
+    i18n: true
+    folder: "data/reviews"
+    create: true
+    fields:
+      - { name: "name", label: "الاسم", widget: "string", i18n: true }
+      - { name: "rating", label: "التقييم", widget: "select", options: ["5", "4", "3", "2", "1"] }
+      - { name: "comment", label: "التعليق", widget: "text", i18n: true }
+
+  - name: "age-categories"
+    label: "🎂 الفئات العمرية"
+    folder: "data/categories"
+    create: true
+    fields:
+      - { name: "name", label: "اسم الفئة", widget: "string", i18n: true }
+      - { name: "minAge", label: "الحد الأدنى", widget: "number" }
+      - { name: "maxAge", label: "الحد الأقصى", widget: "number" }
+      - { name: "description", label: "الوصف", widget: "text", required: false, i18n: true }
